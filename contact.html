@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <title>Contact | CramWise</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html#home">CramWise</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-hero py-5">
+            <div class="container">
+                <h1>Contact CramWise</h1>
+                <p class="lead mb-0">Have a question or suggestion? Send a note to the study group.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <form class="contact-form" id="contactForm">
+                    <p class="text-muted">This static page has no mail server. Enter the group's email address and submitting will prepare a message in your default email app.</p>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="senderName">Your name</label>
+                            <input class="form-control" id="senderName" name="name" autocomplete="name" required>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="senderEmail">Your email</label>
+                            <input class="form-control" id="senderEmail" name="senderEmail" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="recipientEmail">CramWise group email</label>
+                            <input class="form-control" id="recipientEmail" name="recipientEmail" type="email" autocomplete="off" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="message">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-primary" type="submit">Prepare email</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-top py-4">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+            <p class="mb-0">CramWise Study Group | 2026</p>
+            <a href="about.html">About CramWise</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const formData = new FormData(event.currentTarget);
+            const subject = `CramWise message from ${formData.get("name")}`;
+            const body = `From: ${formData.get("name")}\nReply to: ${formData.get("senderEmail")}\n\n${formData.get("message")}`;
+            const recipient = formData.get("recipientEmail").trim();
+            window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    </script>
+</body>
+</html>
